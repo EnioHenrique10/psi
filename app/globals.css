@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f8fcff;
+  --foreground: #515b6e;
+  --card: #ffffff;
+  --card-foreground: #515b6e;
+  --popover: #ffffff;
+  --popover-foreground: #515b6e;
+  --primary: #bfddf3;
+  --primary-foreground: #515b6e;
+  --secondary: #93aac3;
+  --secondary-foreground: #515b6e;
+  --muted: #8d8d8c;
+  --muted-foreground: #515b6e;
+  --accent: #bfddf3;
+  --accent-foreground: #515b6e;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #bfddf3;
+  --input: #bfddf3;
+  --ring: #bfddf3;
+  --radius: 0.75rem;
+  --sidebar: #f8fcff;
+  --sidebar-foreground: #515b6e;
+  --sidebar-primary: #bfddf3;
+  --sidebar-primary-foreground: #515b6e;
+  --sidebar-accent: #93aac3;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #bfddf3;
+  --sidebar-ring: #bfddf3;
+}
+
+.dark {
+  --background: #515b6e;
+  --foreground: #edf3f3;
+  --card: #515b6e;
+  --card-foreground: #edf3f3;
+  --popover: #515b6e;
+  --popover-foreground: #edf3f3;
+  --primary: #bfddf3;
+  --primary-foreground: #515b6e;
+  --secondary: #817f8d;
+  --secondary-foreground: #edf3f3;
+  --muted: #8d8d8c;
+  --muted-foreground: #edf3f3;
+  --accent: #bfddf3;
+  --accent-foreground: #515b6e;
+  --destructive: #dc2626;
+  --destructive-foreground: #edf3f3;
+  --border: #817f8d;
+  --input: #817f8d;
+  --ring: #bfddf3;
+  --chart-1: #bfddf3;
+  --chart-2: #817f8d;
+  --chart-3: #8d8d8c;
+  --chart-4: #515b6e;
+  --chart-5: #edf3f3;
+  --sidebar: #515b6e;
+  --sidebar-foreground: #edf3f3;
+  --sidebar-primary: #bfddf3;
+  --sidebar-primary-foreground: #515b6e;
+  --sidebar-accent: #817f8d;
+  --sidebar-accent-foreground: #edf3f3;
+  --sidebar-border: #817f8d;
+  --sidebar-ring: #bfddf3;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Animations for scroll reveal */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
